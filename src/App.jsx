@@ -8,22 +8,19 @@ import { auth } from "./firebase";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
 import Footer from './components/Footer/Footer'
-
+import MyList from "./pages/MyList/MyList";
 
 const App = () => {
    const navigate=useNavigate()
-   useEffect(()=>{
-      onAuthStateChanged(auth,async(user)=>{
-         if(user){
-            console.log('logged In')
-            navigate('/')
-         }else{
-            console.log('logged out');
-            navigate('/login')
-            
-         }
-      })
-   },[])
+ useEffect(() => {
+   const unsubscribe = onAuthStateChanged(auth, (user) => {
+     if (!user) {
+       navigate("/login");
+     }
+   });
+
+   return () => unsubscribe();
+ }, []);
   return (
     <div>
       <ToastContainer theme="dark" />
@@ -31,6 +28,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="player/:id" element={<Player />}></Route>
+        <Route path="/mylist" element={<MyList />} />
       </Routes>
       <Footer />
     </div>

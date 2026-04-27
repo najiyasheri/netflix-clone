@@ -50,6 +50,24 @@
     padding: 4px 8px;
     border-radius: 4px;
 }
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mylist-btn {
+  background: none;     /* ❌ no background */
+  border: none;         /* ❌ no border */
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+
+  align-self: flex-end; /* push to right */
+}
+.mylist-btn:hover {
+  transform: scale(1.2);
+}
 /* TABLET */
 @media (max-width: 900px) {
     .first-row {
